@@ -1,0 +1,23 @@
+{
+  "product": "FI/OS",
+  "firebasePlan": "SPARK",
+  "budgetMonthlyGbp": 0,
+  "allowBillingLink": false,
+  "projectId": null,
+  "region": "europe-west2",
+  "firestore": {
+    "databaseId": "(default)",
+    "edition": "STANDARD",
+    "enableTtl": false,
+    "enableManagedBackups": false,
+    "enablePointInTimeRecovery": false
+  },
+  "enableCloudStorage": false,
+  "enableCloudRun": false,
+  "enableAppHosting": false,
+  "github": {
+    "owner": "MadScientist1912",
+    "repository": "FI-OS",
+    "visibility": "private"
+  }
+}

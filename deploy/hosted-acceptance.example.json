@@ -1,0 +1,30 @@
+{
+  "product": "FI/OS",
+  "environment": null,
+  "projectId": null,
+  "region": "europe-west2",
+  "imageDigest": null,
+  "testedAt": null,
+  "overallStatus": "pending",
+  "checks": [
+    { "id": "firebase-server-access-browser-denial", "status": "pending", "evidence": null },
+    { "id": "single-tenant-microsoft-login", "status": "pending", "evidence": null },
+    { "id": "totp-enrollment-and-fresh-challenge", "status": "pending", "evidence": null },
+    { "id": "invalid-and-expired-totp", "status": "pending", "evidence": null },
+    { "id": "admin-lead-reviewer-auditor-permissions", "status": "pending", "evidence": null },
+    { "id": "second-organisation-tenant-isolation", "status": "pending", "evidence": null },
+    { "id": "disabled-membership-revoked-session", "status": "pending", "evidence": null },
+    { "id": "private-upload-scan-process-source-review", "status": "pending", "evidence": null },
+    { "id": "control-assess-investigate-approvals", "status": "pending", "evidence": null },
+    { "id": "versioned-export-checksum-audit", "status": "pending", "evidence": null },
+    { "id": "real-scanner-threat-rejection", "status": "pending", "evidence": null },
+    { "id": "scanner-outage-fails-closed", "status": "pending", "evidence": null },
+    { "id": "signature-updates-and-age-alert", "status": "pending", "evidence": null },
+    { "id": "synthetic-offline-restore-checksums", "status": "pending", "evidence": null },
+    { "id": "hosted-load-latency-errors-quotas", "status": "pending", "evidence": null },
+    { "id": "backup-schedule-and-alert-delivery", "status": "pending", "evidence": null },
+    { "id": "rollback-rehearsal", "status": "pending", "evidence": null }
+  ],
+  "measurements": { "concurrentUsers": null, "p95Milliseconds": null, "errorRate": null, "recoveryTimeMinutes": null, "permittedDataLossMinutes": null },
+  "approvals": { "financeOwner": null, "securityOwner": null, "operationsOwner": null }
+}

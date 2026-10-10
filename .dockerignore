@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+.local
+.venv
+.chart-data-*
+node_modules
+**/node_modules
+**/.next
+**/.next-e2e
+**/.next-production
+deliverables
+test-results
+playwright-report
+coverage
+*-debug.log
+*.tsbuildinfo

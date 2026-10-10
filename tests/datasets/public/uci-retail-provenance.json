@@ -1,0 +1,24 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/352/online+retail",
+  "download": "https://archive.ics.uci.edu/static/public/352/online%2Bretail.zip",
+  "citation": "Chen, D. (2015). Online Retail. UCI Machine Learning Repository. DOI 10.24432/C5BW33",
+  "license": "CC BY 4.0",
+  "source_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "source_counts": {
+    "total_rows": 541909,
+    "regular": 530100,
+    "cancellation": 9290,
+    "zero": 2515,
+    "fractional_penny": 4
+  },
+  "sample_counts": {
+    "regular": 1800,
+    "cancellation": 150,
+    "zero": 40,
+    "fractional_penny": 4
+  },
+  "sample_rows": 1994,
+  "adaptation": "Quantity \u00d7 UnitPrice in GBP, decimal arithmetic, HALF_UP to pennies; date reduced to ISO day; actual invoice and stock identifiers plus original Excel row; CustomerID and description excluded.",
+  "limitations": "No genuine bank counterpart or fraud ground truth exists. Bank counterparts and injected defects in tests are generated. Results measure deterministic fixture behavior, not real-world matching accuracy.",
+  "sample_sha256": "eae378062ebef9930661819baa198b1c040e5d79732c6aea21813cc6188cd485"
+}

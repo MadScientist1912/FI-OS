@@ -1,0 +1,66 @@
+name: FI/OS verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:deployment
+      - run: npm audit --omit=dev
+      - run: npm run build
+      - name: Verify the compiled server rejects unmanaged access
+        env:
+          FIO_AUTH_MODE: firebase
+          FIO_ALLOW_DEMO_AUTH: "false"
+          FIO_FIREBASE_MANAGED_JOURNEY_READY: "false"
+        run: |
+          npm run start --workspace @fio/web -- --port 3109 > /tmp/fios-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3109/api/v1/health/live > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run production:smoke
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          FIO_AUTH_MODE: demo
+          FIO_ALLOW_DEMO_AUTH: "false"
+  cloud-protocols:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: npm ci
+      - name: Verify Firestore and scanner protocols against a local demo emulator
+        env:
+          FIREBASE_PROJECT_ID: demo-fio-final
+          FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
+        run: npx firebase emulators:exec --only firestore --project demo-fio-final 'npm run test:cloud'

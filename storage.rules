@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Upload and download operations require the server-side private-storage
+    // adapter. No browser receives direct object access in the pilot.
+    match /{object=**} {
+      allow read, write: if false;
+    }
+  }
+}

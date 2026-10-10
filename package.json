@@ -1,0 +1,58 @@
+{
+  "name": "finance-integrity-os",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @fio/web",
+    "build": "npm run build --workspace @fio/web",
+    "start": "npm run start --workspace @fio/web",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-concurrency=1 tests/unit/*.test.ts tests/integration/*.test.ts tests/security/*.test.ts",
+    "test:unit": "tsx --test --test-concurrency=1 tests/unit/*.test.ts",
+    "test:integration": "tsx --test --test-concurrency=1 tests/integration/*.test.ts",
+    "test:security": "tsx --test --test-concurrency=1 tests/security/*.test.ts",
+    "test:e2e": "playwright test",
+    "firebase:bootstrap": "tsx scripts/firebase-bootstrap.ts",
+    "preview": "npm run preview --workspace @fio/web",
+    "test:cloud": "node --conditions=react-server --import tsx --test --test-concurrency=1 tests/cloud/*.test.ts",
+    "test:final-data": "tsx --test tests/unit/final-data.test.ts",
+    "test:deployment": "node --test tests/deployment/*.test.mjs",
+    "production:preflight": "node scripts/production-preflight.mjs",
+    "production:smoke": "node scripts/verify-production-boundary.mjs"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@electric-sql/pglite": "^0.3.16",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.2",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.10.0",
+    "firebase-tools": "^15.32.1",
+    "pg": "^8.23.0",
+    "prettier": "^3.9.6",
+    "tsx": "^4.23.13",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.70.0"
+  },
+  "overrides": {
+    "gaxios": {
+      "uuid": "^11.1.1"
+    },
+    "@grpc/grpc-js": "^1.14.5",
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "^1.14.5"
+    },
+    "brace-expansion": "^5.0.12",
+    "basic-ftp": "^6.2.1"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+.next
+.next-e2e
+.local
+.venv
+docs/reference
+package-lock.json
+test-results
+playwright-report

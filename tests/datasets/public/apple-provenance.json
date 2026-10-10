@@ -1,0 +1,10 @@
+{
+  "source": "https://www.apple.com/newsroom/pdfs/fy2024-q4/FY24_Q4_Consolidated_Financial_Statements.pdf",
+  "publicationDate": "2024-10-31",
+  "periodEnd": "2024-09-28",
+  "locator": "Page 1, condensed consolidated statements of operations, twelve months ended September 28 2024, Total net sales and Net income",
+  "sourceUnits": "USD millions",
+  "adaptation": "Manually transcribed numerical facts: total net sales 391035 million -> Revenue 391035000000 USD; net income 93736 million -> Net profit 93736000000 USD. Annual GAAP values, not adjusted earnings.",
+  "expectedNetMargin": "23.97%",
+  "limitations": "Tests approved-layout CSV parsing and ratios, not automatic PDF extraction. Apple retains rights to its publication; only two numerical facts are reproduced."
+}

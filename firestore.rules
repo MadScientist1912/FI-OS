@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Product records are exposed only through authenticated Next.js route
+    // handlers. The Admin SDK is protected by IAM and bypasses these rules.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

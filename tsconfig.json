@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "es2022"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@fio/contracts/*": ["./packages/contracts/src/*"],
+      "@fio/control/*": ["./packages/control/src/*"],
+      "@fio/assess/*": ["./packages/assess/src/*"],
+      "@fio/cloud/*": ["./packages/cloud/src/*"],
+      "@fio/database/*": ["./packages/database/src/*"],
+      "@fio/investigate/*": ["./packages/investigate/src/*"],
+      "@fio/ingestion": ["./packages/ingestion/src/policy.ts"],
+      "@fio/permissions": ["./packages/permissions/src/index.ts"],
+      "@fio/storage": ["./packages/storage/src/private-storage.ts"],
+      "@web/*": ["./apps/web/*"]
+    },
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "plugins": [{ "name": "next" }]
+  },
+  "include": [
+    "apps/**/*.ts",
+    "apps/**/*.tsx",
+    "packages/**/*.ts",
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "playwright.config.ts"
+  ],
+  "exclude": ["node_modules", "apps/web/.next", "apps/web/.next-e2e", "apps/web/.next-production"]
+}

@@ -1,0 +1,20 @@
+import tseslint from "typescript-eslint";
+export default tseslint.config(
+  {
+    ignores: [
+      "**/.next/**",
+      "**/.next-e2e/**",
+      "**/.next-production/**",
+      "**/node_modules/**",
+      ".venv/**",
+      ".local/**",
+      ".pytest_cache/**",
+      "pytest-cache-files-*/**",
+      "playwright-report/**",
+      "test-results/**",
+      "**/next-env.d.ts",
+    ],
+  },
+  ...tseslint.configs.recommended,
+  { rules: { "@typescript-eslint/no-explicit-any": "error" } },
+);

@@ -1,0 +1,16 @@
+{
+  "projectId": null,
+  "region": "europe-west2",
+  "budgetMonthlyGbp": null,
+  "webImage": null,
+  "clamavImage": null,
+  "firebase": {
+    "apiKey": null,
+    "authDomain": null,
+    "appId": null,
+    "storageBucket": null
+  },
+  "microsoftTenantId": null,
+  "fingerprintSecretName": "fios-supplier-fingerprint",
+  "fingerprintSecretVersion": null
+}
