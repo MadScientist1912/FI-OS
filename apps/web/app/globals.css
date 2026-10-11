@@ -1,4 +1,7 @@
 @import "../../../packages/ui/tokens.css";
+.subscriber-page { padding:0 clamp(20px,5vw,76px); }
+.subscriber-page .landing-nav { padding:0; max-width:1200px; margin:auto; }
+.subscriber-page .subscriber-grid { max-width:1200px; margin-left:auto; margin-right:auto; }
 .subscriber-header { max-width:850px; padding:45px 0 30px; }
 .subscriber-header h1 { font-size:clamp(32px,4.5vw,52px); line-height:1.15; letter-spacing:-1.6px; margin:14px 0 20px; }
 .subscriber-header > p:last-child { max-width:730px; font-size:17px; color:var(--muted); }

@@ -17,7 +17,7 @@ export default async function DownloadsPage() {
     <main id="main" className="landing subscriber-page">
       <nav className="landing-nav"><Link className="wordmark" href="/">FI<span>/OS</span></Link><Link className="button button-quiet" href="/login">{identity ? "Your account" : "Sign in"}</Link></nav>
       <section className="subscriber-header">
-        <p className="eyebrow">FI/OS DESKTOP</p><h1>A connected workspace.<br />A desktop for every colleague.</h1>
+        <p className="eyebrow">FI/OS DESKTOP</p><h1>A connected workspace.{" "}<br />A desktop for every colleague.</h1>
         <p>Subscribe through your firm, download FI/OS for Windows and activate each computer. Your team shares evidence, reviews and the audit trail through the secure online service.</p>
       </section>
       <section className="subscriber-grid" aria-label="Subscription and desktop download">
