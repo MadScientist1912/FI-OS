@@ -2,6 +2,7 @@ import { AppShell } from "../../components/app-shell";
 import { isManagedAuthEnabled } from "../../modules/auth/firebase-config";
 import { requireCurrentPrincipal } from "../../modules/auth/access";
 import { redirect } from "next/navigation";
+import { SafeDomainError } from "@fio/contracts/errors";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,8 @@ export default async function ProductLayout({
   let principal;
   try {
     principal = await requireCurrentPrincipal();
-  } catch {
+  } catch (error) {
+    if (error instanceof SafeDomainError && error.code.startsWith("LICENSE_")) redirect("/downloads?reason=licence");
     redirect("/login?reason=access");
   }
   return (

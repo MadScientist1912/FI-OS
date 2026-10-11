@@ -30,6 +30,7 @@ export default function EntryPage() {
             <Link className="button" href="/login">
               {demo ? "Enter synthetic pilot →" : "Sign in to your practice →"}
             </Link>
+            <Link className="button button-quiet" href="/downloads">FI/OS Desktop</Link>
             <a className="text-link" href="#operating-model">
               See the operating model ↓
             </a>

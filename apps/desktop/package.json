@@ -1,0 +1,8 @@
+{
+  "name": "@fio/desktop",
+  "version": "0.2.0-preview.1",
+  "private": true,
+  "description": "FI/OS desktop subscriber client",
+  "main": "main.cjs",
+  "scripts": { "start": "electron ." }
+}

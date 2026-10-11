@@ -1,0 +1,7 @@
+{
+  "name": "@fio/commerce",
+  "version": "0.2.0-preview.1",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.mjs" }
+}

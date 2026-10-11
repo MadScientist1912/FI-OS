@@ -22,7 +22,11 @@
     "test:final-data": "tsx --test tests/unit/final-data.test.ts",
     "test:deployment": "node --test tests/deployment/*.test.mjs",
     "production:preflight": "node scripts/production-preflight.mjs",
-    "production:smoke": "node scripts/verify-production-boundary.mjs"
+    "production:smoke": "node scripts/verify-production-boundary.mjs",
+    "desktop:dev": "electron apps/desktop",
+    "desktop:build": "node scripts/build-desktop.mjs",
+    "test:commercial": "node --test tests/commercial/*.test.mjs",
+    "desktop:smoke": "node scripts/verify-desktop.mjs"
   },
   "engines": {
     "node": ">=22.15.0"
@@ -30,12 +34,15 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@electric-sql/pglite": "^0.3.16",
+    "@electron/packager": "20.3.0",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.2",
     "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "archiver": "7.0.1",
+    "electron": "44.7.0",
     "eslint": "^10.10.0",
     "firebase-tools": "^15.32.1",
     "pg": "^8.23.0",

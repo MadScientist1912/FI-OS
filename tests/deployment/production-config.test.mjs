@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { generateKeyPairSync } from "node:crypto";
 import { validateProductionConfig } from "../../deploy/production-config.mjs";
 
 function valid() {
@@ -17,6 +18,18 @@ function valid() {
     FIO_SUPPLIER_FINGERPRINT_KEY: "generated-test-only-fingerprint-key-1234567890",
   };
 }
+
+test("desktop service preflight requires public Ed25519 verification keys", () => {
+  const keys = generateKeyPairSync("ed25519");
+  const env = { ...valid(), FIO_DISTRIBUTION_MODE: "desktop_service" };
+  assert.equal(validateProductionConfig(env).configured, false);
+  const publicPem = keys.publicKey.export({ type: "spki", format: "pem" });
+  assert.equal(validateProductionConfig({ ...env, FIO_LICENSE_PUBLIC_KEYS_JSON: JSON.stringify({ "vendor-key": publicPem }) }).configured, true);
+  const privatePem = keys.privateKey.export({ type: "pkcs8", format: "pem" });
+  const rejected = validateProductionConfig({ ...env, FIO_LICENSE_PUBLIC_KEYS_JSON: JSON.stringify({ "vendor-key": privatePem }) });
+  assert.equal(rejected.configured, false);
+  assert.ok(!JSON.stringify(rejected).includes(privatePem));
+});
 
 test("complete production configuration passes without claiming hosted acceptance", () => {
   const result = validateProductionConfig(valid());

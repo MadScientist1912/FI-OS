@@ -2,6 +2,14 @@
 
 Updated: 10 October 2026.
 
+The latest owner instruction changes distribution to a separate desktop app on
+each user's computer, with Stripe test mode and pricing undecided. Follow
+[desktop subscriptions](DESKTOP_SUBSCRIPTIONS.md) for that delivery path. The
+desktop uses the existing shared online service; this document still covers its
+backend infrastructure gates. Cloud provisioning is paused during the pivot.
+The £0/no-billing instruction remains in force; packaging does not enable paid
+cloud services or remove the need for a secure backend.
+
 This is the ordered release plan requested by the product owner. The application
 is the existing narrow CSV pilot. A successful local build is not a hosted
 deployment or a credentialed acceptance test.

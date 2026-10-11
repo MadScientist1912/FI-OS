@@ -1,3 +1,5 @@
+import { createPublicKey } from "node:crypto";
+
 const publicKeys = [
   "NEXT_PUBLIC_FIREBASE_API_KEY",
   "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN",
@@ -69,6 +71,20 @@ export function validateProductionConfig(env, builtConfig) {
   }
   for (const name of ["FIRESTORE_EMULATOR_HOST", "FIREBASE_AUTH_EMULATOR_HOST", "FIREBASE_STORAGE_EMULATOR_HOST", "STORAGE_EMULATOR_HOST"]) {
     if (present(name)) add(name, "EMULATOR_FORBIDDEN", "Remove emulator routing from the managed deployment");
+  }
+  if (present("FIO_DISTRIBUTION_MODE") && !["managed_web", "desktop_service"].includes(env.FIO_DISTRIBUTION_MODE)) {
+    add("FIO_DISTRIBUTION_MODE", "INVALID_DELIVERY_MODE", "Choose the configured managed-web or desktop-service delivery channel");
+  }
+  if (env.FIO_DISTRIBUTION_MODE === "desktop_service") {
+    try {
+      if ((env.FIO_LICENSE_PUBLIC_KEYS_JSON ?? "").length > 8192) throw new Error("Invalid key set");
+      const keys = JSON.parse(env.FIO_LICENSE_PUBLIC_KEYS_JSON ?? "");
+      const entries = Object.entries(keys);
+      if (entries.length < 1 || entries.length > 8 || entries.some(([keyId, value]) => !/^[A-Za-z0-9_-]{3,128}$/.test(keyId) ||
+        typeof value !== "string" || !value.startsWith("-----BEGIN PUBLIC KEY-----") || createPublicKey(value).asymmetricKeyType !== "ed25519")) throw new Error("Invalid key set");
+    } catch {
+      add("FIO_LICENSE_PUBLIC_KEYS_JSON", "PUBLIC_VERIFICATION_KEY_REQUIRED", "Configure only the vendor's Ed25519 public verification keys for desktop subscriptions");
+    }
   }
   for (const name of ["FIREBASE_PRIVATE_KEY", "FIREBASE_CLIENT_EMAIL", "GOOGLE_APPLICATION_CREDENTIALS"]) {
     if (present(name)) add(name, "WORKLOAD_IDENTITY_REQUIRED", "Use the Cloud Run service identity instead of a downloaded credential file");

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FI/OS — Subscription & activation</title>
+  <link rel="stylesheet" href="setup.css">
+  <script src="setup.js" defer></script>
+</head>
+<body>
+  <header><span class="wordmark">FI<span>/OS</span></span><span class="channel">DESKTOP PREVIEW</span></header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">YOUR PRACTICE. ONE CONNECTED WORKSPACE.</p>
+      <h1>Financial integrity,<br>on your desktop.</h1>
+      <p class="lede">Bring evidence, controls and approved decisions together. Activate this computer, then sign in to your firm with Microsoft.</p>
+      <div class="modules"><span>01 <strong>Control</strong></span><span>02 <strong>Assess</strong></span><span>03 <strong>Investigate</strong></span></div>
+      <div class="connection"><span class="dot" aria-hidden="true"></span><div><strong id="connection-title">Checking service connection</strong><p id="connection-description">Your subscription and activation details will appear here.</p></div></div>
+      <aside><strong>Built for a team</strong><p>Each colleague installs FI/OS on their computer. Your firm shares client workspaces, review decisions and the audit trail through the secure online service.</p></aside>
+    </section>
+    <section class="activation" aria-labelledby="activation-title">
+      <div class="card-heading"><p class="eyebrow">SUBSCRIPTION & ACTIVATION</p><span id="license-badge" class="badge">Not activated</span></div>
+      <h2 id="activation-title">Connect this computer</h2>
+      <p class="card-intro">Your subscription unlocks the desktop download and a licence for this installation.</p>
+      <ol>
+        <li><div><h3>Subscribe through your firm</h3><p>Your administrator chooses a subscription and completes secure checkout.</p><button id="portal" class="text-button" type="button" disabled>Open subscriber portal ↗</button></div></li>
+        <li><div><h3>Activate your installation</h3><p>Use this installation ID in the portal, then download and import your licence file.</p><label for="installation-id">Installation ID</label><input id="installation-id" readonly value="Loading…" aria-describedby="installation-help"><small id="installation-help">This identifies the installation; it is not a password.</small><button id="import-license" class="secondary" type="button" disabled>Import licence file</button></div></li>
+        <li><div><h3>Sign in with Microsoft</h3><p>Your firm’s Microsoft account and two-factor authentication protect shared client data.</p><button id="open-product" class="primary" type="button" disabled>Open FI/OS →</button></div></li>
+      </ol>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <div class="card-footer"><span id="version">Desktop preview</span><span id="expiry">Internet connection required</span></div>
+    </section>
+  </main>
+  <footer>FI/OS Desktop <span>•</span> Evidence to decision <span>•</span> No client data is stored in this activation screen</footer>
+</body>
+</html>

@@ -6,6 +6,7 @@ import { organisationRoles } from "@fio/contracts/identity";
 import { getFirebaseAuth, getFirebaseDatabase } from "@fio/cloud/admin";
 import { cookies } from "next/headers";
 import { FIREBASE_SESSION_COOKIE } from "./firebase-config";
+import { requireInstallationSubscription } from "./subscription";
 
 export class AuthenticationRequiredError extends Error {
   readonly code = "AUTHENTICATION_REQUIRED";
@@ -26,6 +27,14 @@ export class MembershipUnavailableError extends Error {
 }
 
 export async function requireCurrentPrincipal(): Promise<AuthenticatedPrincipal> {
+  const principal = await requireCurrentIdentity();
+  await requireInstallationSubscription(principal.organisationId);
+  return principal;
+}
+
+// The subscriber portal needs verified identity even before a licence is bought.
+// Product APIs exclusively use requireCurrentPrincipal above.
+export async function requireCurrentIdentity(): Promise<AuthenticatedPrincipal> {
   const sessionCookie = (await cookies()).get(FIREBASE_SESSION_COOKIE)?.value;
   if (!sessionCookie) throw new AuthenticationRequiredError();
 
@@ -76,6 +85,7 @@ export async function requireCurrentPrincipal(): Promise<AuthenticatedPrincipal>
     organisationName: stringValue(organisation?.name),
     organisationRole: role as AuthenticatedPrincipal["organisationRole"],
   };
+
 
   const auditId = createHash("sha256")
     .update(`${token.uid}:${token.iat}`)

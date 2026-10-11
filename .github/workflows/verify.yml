@@ -25,6 +25,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run test:deployment
+      - run: npm run test:commercial
       - run: npm audit --omit=dev
       - run: npm run build
       - name: Verify the compiled server rejects unmanaged access

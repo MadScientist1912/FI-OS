@@ -29,6 +29,8 @@ export async function GET() {
         firebase_data_services: "all_product_records",
         database_migration: "complete",
         managed_journey_smoke_test: readiness === "ready" ? "passed" : "required",
+        delivery: process.env.FIO_DISTRIBUTION_MODE === "desktop_service" ? "desktop_with_online_service" : "managed_web",
+        subscription_enforcement: process.env.FIO_DISTRIBUTION_MODE === "desktop_service" ? "signed_installation_lease" : "not_enabled",
       },
       correlation_id: crypto.randomUUID(),
     },

@@ -16,5 +16,6 @@ export default tseslint.config(
     ],
   },
   ...tseslint.configs.recommended,
+  { files: ["apps/desktop/*.cjs"], rules: { "@typescript-eslint/no-require-imports": "off" } },
   { rules: { "@typescript-eslint/no-explicit-any": "error" } },
 );

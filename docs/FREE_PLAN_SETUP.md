@@ -2,6 +2,13 @@
 
 Decision recorded: 10 October 2026. The owner requested the free plan.
 
+Later on the same day the owner selected desktop distribution: one app on every
+user's computer, Stripe test mode, prices later. See
+[desktop subscriptions](DESKTOP_SUBSCRIPTIONS.md). Firebase provisioning is paused
+while that delivery model is prepared. The steps below remain the previously
+authorized cloud scope; no cloud resource is claimed to exist. Desktop packaging
+does not make the shared server, private scanning or storage free to operate.
+
 Use Firebase Spark with no linked Cloud Billing account, no free-trial billing
 activation and no Blaze upgrade. The spending decision is £0/month, rather than
 an undecided paid budget. `deploy/free-plan.config.json` records this provisioning

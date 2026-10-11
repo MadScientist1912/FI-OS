@@ -2,6 +2,11 @@
 
 Recorded: 10 October 2026.
 
+The later desktop/subscription pivot has its own current verification receipt:
+[desktop verification](DESKTOP_VERIFICATION.md). The checks below record the
+earlier managed-backend preparation and remain useful background; they do not
+imply a commercial desktop release or an enabled Stripe account.
+
 The product display name is FI/OS. The optimized standalone Next.js build
 compiled successfully from the final source into `apps/web/.next-production`.
 The live development preview was visually checked with the FI/OS sidebar
@@ -74,4 +79,3 @@ The Firebase plugin is now installed and the latest CLI (15.33.0) was verified;
 Google authorization remains pending. Installation alone does not create a
 project or establish authenticated access. The no-billing instruction defers
 Storage, Cloud Run, managed backups and TTL provisioning.
-
