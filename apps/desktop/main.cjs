@@ -3,16 +3,23 @@ const { readFile, writeFile, rename, mkdir, stat } = require('node:fs/promises')
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { randomUUID } = require('node:crypto');
+const { existsSync } = require('node:fs');
 const { validateConfig, trustedNavigation, leaseHeaders } = require('./policy.cjs');
+const { canOpenDemo, trustedDemoUrl, demoAssetPath } = require('./demo-policy.cjs');
 const config = require('./desktop.config.json');
 const setupUrl = 'fios://setup/index.html';
-protocol.registerSchemesAsPrivileged([{ scheme: 'fios', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+protocol.registerSchemesAsPrivileged([
+  { scheme: 'fios', privileges: { standard: true, secure: true, supportFetchAPI: true } },
+  { scheme: 'fios-demo', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } },
+]);
 app.setName('FIOS');
 const profileDirectory = app.commandLine.getSwitchValue('user-data-dir');
 if (profileDirectory && path.isAbsolute(profileDirectory)) app.setPath('userData', path.resolve(profileDirectory));
 if (!app.requestSingleInstanceLock()) app.quit();
 
-let setupWindow, productWindow, installationId, token, verifyLicense, licenseTimer;
+let setupWindow, productWindow, demoWindow, installationId, token, verifyLicense, licenseTimer;
+const demoRoot = path.resolve(__dirname, '../desktop-demo');
+const demoBundled = existsSync(path.join(demoRoot, 'demo-assets.json'));
 const isolated = { nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true, allowRunningInsecureContent: false };
 function credentialsPath() { return path.join(app.getPath('userData'), 'subscription.dat'); }
 async function atomicWrite(file, data) {
@@ -28,7 +35,7 @@ function status() {
   try { lease = currentLease(); } catch { /* No token details leave the main process. */ }
   return { installationId, version: app.getVersion(), configured: validateConfig(config),
     licensed: Boolean(lease), expiresAt: lease?.expiresAt, organisationId: lease?.organisationId,
-    portalConfigured: validateConfig(config), channel: config.channel };
+    portalConfigured: validateConfig(config), channel: config.channel, demoAvailable: canOpenDemo(config, demoBundled) };
 }
 function requireSetupSender(event) {
   if (!setupWindow || event.sender !== setupWindow.webContents || event.senderFrame !== setupWindow.webContents.mainFrame || event.senderFrame.url !== setupUrl) throw new Error('Unavailable');
@@ -66,6 +73,18 @@ async function openProduct() {
   catch { return { ok: false, message: 'The secure service could not be reached. Check your connection and try again.' }; }
 }
 
+async function openDemo() {
+  if (!canOpenDemo(config, demoBundled)) return { ok: false, message: 'The sample workspace is not included in this edition.' };
+  if (demoWindow && !demoWindow.isDestroyed()) { demoWindow.show(); demoWindow.focus(); return { ok: true }; }
+  demoWindow = new BrowserWindow({ width: 1440, height: 960, minWidth: 800, minHeight: 650,
+    title: 'FI/OS — Offline sample workspace', webPreferences: { ...isolated, partition: 'fios-offline-demo' } });
+  demoWindow.webContents.on('will-attach-webview', (event) => event.preventDefault());
+  demoWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  for (const name of ['will-navigate', 'will-redirect']) demoWindow.webContents.on(name, (event, url) => { if (!trustedDemoUrl(url)) event.preventDefault(); });
+  try { await demoWindow.loadURL('fios-demo://app/dashboard/'); return { ok: true, message: 'The offline sample workspace is open in a new FI/OS window.' }; }
+  catch { demoWindow.close(); return { ok: false, message: 'The bundled sample workspace could not open. Extract the entire updated ZIP and try again.' }; }
+}
+
 app.whenReady().then(async () => {
   app.setAppUserModelId('com.fios.desktop');
   ({ verifyLicense } = await import(pathToFileURL(path.resolve(__dirname, '../../packages/licensing/src/license.mjs')).href));
@@ -82,9 +101,26 @@ app.whenReady().then(async () => {
     try { token = safeStorage.decryptString(await readFile(credentialsPath())); } catch { token = undefined; }
   }
   const productSession = session.fromPartition('persist:fios-product');
-  for (const targetSession of [session.defaultSession, productSession]) {
+  const demoSession = session.fromPartition('fios-offline-demo');
+  for (const targetSession of [session.defaultSession, productSession, demoSession]) {
     targetSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
     targetSession.setPermissionCheckHandler(() => false);
+  }
+  // A self-contained preview: no HTTP server, external network or managed API.
+  demoSession.webRequest.onBeforeRequest((details, callback) => callback({ cancel: !trustedDemoUrl(details.url) && !details.url.startsWith('blob:fios-demo://app/') }));
+  if (canOpenDemo(config, demoBundled)) {
+    const manifest = JSON.parse(await readFile(path.join(demoRoot, 'demo-assets.json'), 'utf8'));
+    const assets = new Set(manifest.assets.map((asset) => asset.path));
+    demoSession.protocol.handle('fios-demo', async (request) => {
+      if (!['GET', 'HEAD'].includes(request.method)) return new Response('Sample workspace has no server API', { status: 405 });
+      const relative = demoAssetPath(request.url, assets);
+      if (!relative) return new Response('Sample page unavailable', { status: 404 });
+      const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.txt': 'text/plain', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+      return new Response(request.method === 'HEAD' ? null : await readFile(path.join(demoRoot, 'out', relative)), { headers: {
+        'content-type': types[path.extname(relative)] ?? 'application/octet-stream', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff',
+        'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+      } });
+    });
   }
   productSession.webRequest.onBeforeSendHeaders((details, callback) => {
     const requestHeaders = { ...details.requestHeaders };
@@ -119,6 +155,7 @@ app.whenReady().then(async () => {
     } catch { return { ok: false, message: 'This licence is invalid, expired or belongs to another computer. Download a fresh licence from your subscriber portal.' }; }
   });
   ipcMain.handle('fios:open-product', (event) => { requireSetupSender(event); return openProduct(); });
+  ipcMain.handle('fios:open-demo', (event) => { requireSetupSender(event); return openDemo(); });
   ipcMain.handle('fios:open-portal', async (event) => {
     requireSetupSender(event);
     if (!validateConfig(config)) return { ok: false, message: 'Subscriptions are not on sale yet. Pricing and the payment account are pending.' };
@@ -126,7 +163,7 @@ app.whenReady().then(async () => {
     return { ok: true, message: 'The subscriber portal opened in your browser.' };
   });
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-    { label: 'FI/OS', submenu: [{ label: 'Subscription & activation', click: () => void showSetup() }, { type: 'separator' }, { role: 'quit' }] },
+    { label: 'FI/OS', submenu: [{ label: 'Open sample workspace', enabled: canOpenDemo(config, demoBundled), click: () => void openDemo() }, { label: 'Subscription & activation', click: () => void showSetup() }, { type: 'separator' }, { role: 'quit' }] },
     { role: 'editMenu' }, { label: 'View', submenu: [{ role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'togglefullscreen' }] },
   ]));
   licenseTimer = setInterval(() => {

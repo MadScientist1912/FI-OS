@@ -5,6 +5,7 @@ export default tseslint.config(
       "**/.next/**",
       "**/.next-e2e/**",
       "**/.next-production/**",
+      "apps/desktop-demo/out/**",
       "**/node_modules/**",
       ".venv/**",
       ".local/**",

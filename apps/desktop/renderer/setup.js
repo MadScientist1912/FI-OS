@@ -9,16 +9,18 @@ async function refresh() {
   byId('installation-id').value = state.installationId;
   byId('version').textContent = `Version ${state.version}`;
   byId('license-badge').textContent = state.licensed ? 'Activated' : 'Not activated';
-  byId('connection-title').textContent = state.configured ? 'Secure service configured' : 'Service setup pending';
+  byId('connection-title').textContent = state.configured ? 'Live service configured' : 'Live service is not set up yet';
   byId('connection-description').textContent = state.configured
     ? 'An internet connection is required to open your firm’s workspaces.'
-    : 'This preview is ready to install. Subscription checkout and workspaces open once the secure service is connected.';
+    : 'Your internet connection is not the issue. This preview has no live FI/OS service address or licence setup. Use the sample workspace to explore the application now.';
+  byId('open-demo').disabled = !state.demoAvailable;
+  byId('demo-description').textContent = state.demoAvailable ? 'Works offline · Sample data only · No subscription required' : 'The sample workspace is not included in this edition.';
   byId('portal').disabled = !state.portalConfigured;
   byId('import-license').disabled = !state.configured;
   byId('open-product').disabled = !state.configured || !state.licensed;
-  byId('expiry').textContent = state.expiresAt ? `Licence until ${new Date(state.expiresAt * 1000).toLocaleDateString('en-GB')}` : 'Internet connection required';
+  byId('expiry').textContent = state.expiresAt ? `Licence until ${new Date(state.expiresAt * 1000).toLocaleDateString('en-GB')}` : 'Live workspace setup pending';
 }
-for (const [id, method] of [['portal', 'openPortal'], ['import-license', 'importLicense'], ['open-product', 'openProduct']]) {
+for (const [id, method] of [['open-demo', 'openDemo'], ['portal', 'openPortal'], ['import-license', 'importLicense'], ['open-product', 'openProduct']]) {
   byId(id).addEventListener('click', async () => {
     byId(id).disabled = true;
     try {

@@ -10,6 +10,7 @@ h1 { font-size:clamp(34px,4.2vw,52px); line-height:1.12; letter-spacing:-1.8px; 
 .lede { font-size:16px; color:var(--muted); max-width:470px; margin:0; }
 .modules { display:flex; gap:20px; padding:24px 0; margin:14px 0 5px; flex-wrap:wrap; }
 .modules span { color:var(--blue); font-size:11px; }.modules strong { color:var(--ink); font-size:13px; margin-left:5px; }
+.sample-start { margin:0 0 24px; }.sample-start .primary { min-height:44px; max-width:340px; font-size:14px; }.sample-start p { margin:8px 0 0; color:var(--muted); font-size:12px; }.setup-help { margin:15px 0 0; color:var(--muted); font-size:12px; }.setup-help summary { cursor:pointer; color:var(--ink); font-weight:600; }.setup-help p { margin:8px 0 0; }
 .connection { background:#eef3fa; border:1px solid #dae4f1; padding:18px; display:flex; gap:12px; border-radius:10px; }
 .dot { flex:0 0 8px; height:8px; border-radius:50%; background:#a06a16; margin-top:7px; }.connection strong { font-size:13px; }
 .connection p { font-size:12px; color:var(--muted); margin:5px 0 0; }

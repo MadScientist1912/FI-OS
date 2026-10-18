@@ -3,6 +3,25 @@
 Decision: 10 October 2026. The owner selected a separate desktop app on every
 user's computer and Stripe test mode, with prices to be decided later.
 
+## Usable desktop preview — 18 October 2026
+
+Version `0.2.0-preview.1` contained the activation screen with unset service
+endpoints. Its disabled controls did not indicate a problem with the user's
+internet connection. That build could not open a financial workspace.
+
+Version `0.2.0-preview.2` bundles the existing synthetic workspace as static
+application assets. Close the old FI/OS window, extract the entire new ZIP to a
+new folder, open `FIOS.exe`, then select **Open sample workspace**. No internet,
+subscription, Microsoft tenant, Node.js installation or local web server is
+required for that sample. Navigation, evidence inspection, sample review actions,
+role switching and a labelled sample export run inside the desktop application.
+
+The sample is available only in the preview edition. It uses a separate
+non-persistent application session, accepts no live API requests and blocks
+external network traffic. Its changes reset on app exit. It does not activate a
+paid licence or open client records. Live financial work still follows the
+connected subscription/identity model below.
+
 ## What a client does
 
 1. The firm's administrator signs in to the subscriber portal with Microsoft
@@ -30,6 +49,8 @@ would require a different database, identity, synchronization and recovery desig
 
 - Electron 44.7.0 Windows x64 application with a native activation window,
   unique installation UUID, licence import and a secure product window.
+- A usable, bundled offline sample workspace in preview. The setup screen names
+  missing live configuration explicitly and offers an immediate demo action.
 - The activation renderer has sandboxing and context isolation enabled. It has
   no Node.js or filesystem access; its four IPC methods validate the sender.
   Remote product content has no preload or native IPC bridge.
@@ -88,6 +109,7 @@ fresh payment checks for issuance/download remain the trusted boundary.
 npm ci
 node node_modules/electron/install.js
 npm run test:commercial
+npm run desktop:demo:build
 npm run desktop:build
 npm run desktop:smoke
 ```
@@ -99,9 +121,10 @@ release pipeline is configured. `desktop:smoke` launches the actual packaged
 Windows executable with an isolated test profile, checks the native activation
 view, renderer isolation, disabled sales controls, layout and accessibility.
 
-`apps/desktop/desktop.config.json` currently has unset endpoints and no verification
-key. The package displays “Service setup pending”. It does not substitute the
-synthetic demo for a production workspace or accept unsigned licences.
+`apps/desktop/desktop.config.json` currently has unset live endpoints and no
+verification key. The package explains “Live service is not set up yet” and
+enables **Open sample workspace**. It does not substitute synthetic records for
+live client records or accept unsigned licences for managed access.
 
 ## Vendor setup still required
 

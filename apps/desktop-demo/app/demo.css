@@ -1,0 +1,2 @@
+.offline-demo-banner { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 20px; background:#fff3cf; border-bottom:1px solid #d4b56c; padding:9px 22px; font-size:12px; color:#563b09; }
+.offline-demo-banner strong { font-size:11px; letter-spacing:1px; }

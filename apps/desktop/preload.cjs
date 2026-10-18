@@ -4,4 +4,5 @@ contextBridge.exposeInMainWorld('fios', Object.freeze({
   importLicense: () => ipcRenderer.invoke('fios:import-license'),
   openProduct: () => ipcRenderer.invoke('fios:open-product'),
   openPortal: () => ipcRenderer.invoke('fios:open-portal'),
+  openDemo: () => ipcRenderer.invoke('fios:open-demo'),
 }));

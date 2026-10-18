@@ -3,6 +3,36 @@
 Recorded: 10 October 2026. This is local acceptance of an unsigned Windows
 preview and commercial test-mode code, not a real paid client deployment.
 
+## Desktop usability correction — 18 October 2026
+
+The original preview deliberately disabled all live controls because no service
+endpoints or licence keys were configured. That did not establish a usable
+desktop workspace, and its internet-related copy obscured the actual cause.
+
+The replacement `0.2.0-preview.2` includes a separate static, synthetic workspace
+and an enabled **Open sample workspace** button. Its build produces 24 static
+pages from the existing preview components, with an allowlisted asset manifest.
+It runs through a private application protocol; there is no Node/Next server to
+start, no Firebase administrator code in the package and no remote dependency for
+sample navigation. The sample's session cannot reach a managed API or external
+HTTP endpoint. The activation view now explains the missing live-service setup.
+
+The commercial plus deployment suites pass 43 checks, including new tests for
+preview-only demo access, static asset allowlisting, denied API paths and path
+traversal. The three production-authentication checks still pass. ESLint and
+TypeScript pass. Packaged workflow acceptance is recorded separately by
+`scripts/verify-desktop.mjs` in `.local/reports/fios-desktop-smoke.json`.
+
+The replacement executable passed its full packaged workflow with Playwright's
+browser connection emulated offline: client navigation and all workspace tabs,
+evidence drawer, review confirmation, labelled JSON export through Electron's
+native DownloadItem, auditor restrictions and automated accessibility. The sample
+has no native IPC bridge and managed API/remote HTTP requests are denied. This
+establishes an interactive sample, not a live financial-data service.
+
+The table below is the earlier receipt for `0.2.0-preview.1`; its disabled-control
+check alone must not be interpreted as functional desktop acceptance.
+
 | Check | Result | Evidence/scope |
 | --- | --- | --- |
 | Windows x64 package | Built | Electron 44.7.0, preview 0.2.0-preview.1, ZIP, executable and checksum receipt |

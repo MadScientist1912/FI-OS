@@ -16,6 +16,8 @@ playwright-report/
 .local/
 .chart-data-*/
 coverage/
+apps/desktop-demo/out/
+apps/desktop-demo/demo-assets.json
 
 *-debug.log
 *-debug.log.*

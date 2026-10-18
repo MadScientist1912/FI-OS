@@ -33,5 +33,5 @@
     "tests/**/*.ts",
     "playwright.config.ts"
   ],
-  "exclude": ["node_modules", "apps/web/.next", "apps/web/.next-e2e", "apps/web/.next-production"]
+  "exclude": ["node_modules", "apps/web/.next", "apps/web/.next-e2e", "apps/web/.next-production", "apps/desktop-demo/.next", "apps/desktop-demo/out"]
 }

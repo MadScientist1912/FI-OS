@@ -25,6 +25,7 @@
     "production:smoke": "node scripts/verify-production-boundary.mjs",
     "desktop:dev": "electron apps/desktop",
     "desktop:build": "node scripts/build-desktop.mjs",
+    "desktop:demo:build": "node scripts/build-desktop-demo.mjs",
     "test:commercial": "node --test tests/commercial/*.test.mjs",
     "desktop:smoke": "node scripts/verify-desktop.mjs"
   },
