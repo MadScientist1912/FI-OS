@@ -22,7 +22,7 @@ deployment or a credentialed acceptance test.
 | Firebase project | Create a new project in the owner's specified Google account; display name FI/OS |
 | Regional data services and hosting | London, `europe-west2` |
 | Hosting | Google Cloud Run prepared; provisioning deferred under the free-only decision |
-| GitHub owner | Connected account `MadScientist1912`; private repository [FI-OS](https://github.com/MadScientist1912/FI-OS) created |
+| GitHub repository | [MadScientist1912/FI-OS](https://github.com/MadScientist1912/FI-OS) |
 | Monthly budget / billing account | Free Spark plan, £0/month; do not link billing or upgrade to Blaze |
 | Microsoft identity | Business Entra tenant; owner will establish it when a client is ready |
 | Initial administrator and role test accounts | Required once the business tenant exists |
